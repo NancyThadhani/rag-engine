@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     # Ingestion. 400 leaves room for the query in the reranker's 512 tokens.
     chunk_max_tokens: int = 400
     enable_ocr: bool = False
+    add_document_title: bool = True
 
     # Retrieval
     candidates_per_retriever: int = 30

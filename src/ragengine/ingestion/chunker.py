@@ -33,6 +33,7 @@ class MarkdownTableProvider(ChunkingSerializerProvider):
 
 class PdfChunker:
     def __init__(self, settings: Settings):
+        self._add_title = settings.add_document_title
         options = PdfPipelineOptions()
         options.do_ocr = settings.enable_ocr
         options.do_table_structure = True
@@ -63,7 +64,8 @@ class PdfChunker:
             if not text:
                 continue
             title = path.stem.replace("_", " ")
-            text = f"Document: {title}\n{text}"
+            if self._add_title:
+                text = f"Document: {title}\n{text}"
             items = raw.meta.doc_items
             index = len(chunks)
             chunks.append(Chunk(

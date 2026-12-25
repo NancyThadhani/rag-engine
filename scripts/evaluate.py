@@ -29,6 +29,7 @@ def evaluate_retrieval(pipeline, golden) -> tuple[dict, list[str]]:
                     ))
         hit_lists[mode] = [float(r > 0) for r in ranks]
         results[mode.value] = {
+            "ranks": ranks,
             "hit_rate": float(np.mean(hit_lists[mode])),
             "mrr": float(np.mean([1 / r if r else 0 for r in ranks])),
             "p50_ms": float(np.percentile(latencies, 50)),
