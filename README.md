@@ -47,6 +47,15 @@ Reproduce the benchmark:
 
     uv run python scripts/evaluate.py --ragas 12
 
+## Data
+
+Save these in `data/pdfs` with the names shown:
+
+- `Infosys_Q1_FY27.pdf`: [Infosys Q1 FY27 press release](https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q1/documents/ifrs-usd-press-release.pdf)
+- `Infosys_Q2_FY27.pdf`: [Infosys Q2 FY27 press release](https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/ifrs-usd-press-release.pdf)
+- `TCS_Q1_FY27.pdf`: [TCS Q1 FY27 press release](https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/IND%20AS/Press%20Release%20-%20INR.pdf)
+- `TCS_Q2_FY27.pdf`: [TCS Q2 FY27 press release](https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q2/IND%20AS/Press%20Release%20-%20INR.pdf)
+
 ## Limitations
 
 - The benchmark is small. The 95% interval for hybrid over dense hit rate is +0.00 to +0.29.
