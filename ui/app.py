@@ -8,7 +8,7 @@ API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 st.set_page_config(page_title="Document Q&A", layout="wide")
 st.title("Ask your documents")
 mode = st.sidebar.selectbox(
-    "Retrieval mode", ["hybrid_rerank", "hybrid", "dense", "bm25"]
+    "Retrieval mode", ["hybrid", "hybrid_rerank", "dense", "bm25"]
 )
 
 if question := st.chat_input("Ask a question about the PDFs"):

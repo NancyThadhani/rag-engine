@@ -11,7 +11,7 @@ from ragengine.retrieval.dense import DenseStore
 
 COUNT = 24
 PROMPT = """Write one question a real reader might ask that this passage answers.
-It must make sense without seeing the passage, name its specific subject, and
+It must make sense without seeing the passage, name the company and quarter, and
 avoid copying the passage's wording. Return JSON with the keys "question" and
 "reference" (a short, complete answer based only on the passage).
 
@@ -44,7 +44,7 @@ def main() -> None:
                     model=settings.llm_name,
                     max_tokens=2048,
                     response_format={"type": "json_object"},
-                    messages=[{"role": "user", "content": PROMPT + chunk.text}],
+                    messages=[{"role": "user", "content": PROMPT + chunk.source + "\n\n" + chunk.text}],
                 )
                 draft = json.loads(response.choices[0].message.content)
                 row = {

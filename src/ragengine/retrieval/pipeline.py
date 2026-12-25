@@ -41,7 +41,7 @@ class RetrievalPipeline:
         self._reranker = Reranker(settings)
 
     def search(
-        self, query: str, mode: Mode = Mode.HYBRID_RERANK, top_k: int | None = None
+        self, query: str, mode: Mode = Mode.HYBRID, top_k: int | None = None
     ) -> SearchResult:
         query = query.strip()
         if not query:

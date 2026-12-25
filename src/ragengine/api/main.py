@@ -13,7 +13,7 @@ from ragengine.schemas import Answer
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=1000, pattern=r"\S")
-    mode: Mode = Mode.HYBRID_RERANK
+    mode: Mode = Mode.HYBRID
 
 
 class AskResponse(BaseModel):

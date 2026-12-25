@@ -36,7 +36,7 @@ def evaluate_retrieval(pipeline, golden) -> tuple[dict, list[str]]:
         }
 
     low, high = paired_bootstrap_ci(
-        hit_lists[Mode.DENSE], hit_lists[Mode.HYBRID_RERANK]
+        hit_lists[Mode.DENSE], hit_lists[Mode.HYBRID]
     )
     results["hit_rate_gain_95ci"] = [low, high]
     lines = [
@@ -50,7 +50,7 @@ def evaluate_retrieval(pipeline, golden) -> tuple[dict, list[str]]:
             f"| {mode.value} | {r['hit_rate']:.2f} | {r['mrr']:.2f} "
             f"| {r['p50_ms']:.0f} | {r['p95_ms']:.0f} |"
         )
-    lines += ["", "Hit rate gain, dense to hybrid_rerank, 95% CI: "
+    lines += ["", "Hit rate gain, dense to hybrid, 95% CI: "
               f"[{low:+.2f}, {high:+.2f}]"]
     return results, lines
 
@@ -71,7 +71,7 @@ async def evaluate_ragas(pipeline, golden, settings) -> tuple[dict, list[str]]:
     )
     recall, faithfulness = ContextRecall(llm=judge), Faithfulness(llm=judge)
     answerer = Answerer(settings)
-    scores = {"recall_dense": [], "recall_hybrid_rerank": [], "faithfulness": []}
+    scores = {"recall_dense": [], "recall_hybrid": [], "faithfulness": []}
     errors = refusals = 0
 
     async def record(name, metric, **inputs):
@@ -89,7 +89,7 @@ async def evaluate_ragas(pipeline, golden, settings) -> tuple[dict, list[str]]:
     for number, item in enumerate(golden, start=1):
         question = item["question"]
         print(f"Ragas {number}/{len(golden)}: {question}")
-        for mode in (Mode.DENSE, Mode.HYBRID_RERANK):
+        for mode in (Mode.DENSE, Mode.HYBRID):
             hits = pipeline.search(question, mode).hits
             contexts = [h.chunk.text for h in hits]
             await record(

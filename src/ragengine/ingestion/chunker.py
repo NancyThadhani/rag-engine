@@ -62,6 +62,8 @@ class PdfChunker:
             text = self._chunker.contextualize(chunk=raw).strip()
             if not text:
                 continue
+            title = path.stem.replace("_", " ")
+            text = f"Document: {title}\n{text}"
             items = raw.meta.doc_items
             index = len(chunks)
             chunks.append(Chunk(
