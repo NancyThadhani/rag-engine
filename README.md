@@ -2,6 +2,8 @@
 
 Ask questions about PDFs and get answers with page-level citations. Every retrieval choice here was measured, including the ones that did not work.
 
+**Hybrid search hit rate@5 went from 71% to 96%** on a 24-question benchmark, at 45 ms p95 retrieval latency on a laptop CPU.
+
 ![Answer with citation](docs/answer.png)
 
 ## Results
@@ -19,11 +21,22 @@ Ask questions about PDFs and get answers with page-level citations. Every retrie
 
 **The cross-encoder reranker is off by default.** It was about 47 times slower at p95 and ranked the right page lower.
 
-Ragas scores for context recall and faithfulness are being rerun after a correction to the benchmark.
-
 ## How it works
 
-PDF -> Docling -> structure-aware chunks with document titles -> Qdrant (dense) + BM25 -> reciprocal rank fusion -> LLM -> citation check
+```mermaid
+flowchart LR
+  subgraph Ingestion
+    A[PDFs] --> B[Docling] --> C[Chunks + document titles]
+    C --> D[(Qdrant dense)]
+    C --> E[(BM25)]
+  end
+  subgraph Query
+    Q[Question] --> D & E
+    D & E --> F[Reciprocal rank fusion] --> G[LLM] --> H[Citation check]
+    H -->|valid| I[Answer + page]
+    H -->|missing or invalid| J[Refusal]
+  end
+```
 
 The model cites passage numbers, and code maps them to files and pages. Answers with missing or invalid citations are replaced by a refusal.
 
@@ -52,6 +65,11 @@ Run the benchmark with the app closed:
 
 For the "before" scores, set `RAG_ADD_DOCUMENT_TITLE=false` and `RAG_QDRANT_PATH=data/qdrant_no_title`, then ingest and evaluate again.
 
+## Tests
+
+    uv run pytest
+    uvx ruff check .
+
 ## How the benchmark was checked
 
 Questions were drafted with AI help, then checked against the source PDF text (`scripts/show_evidence.py`). That caught one wrong reference answer, where a growth rate had been read as a change in revenue share, and three questions that were ambiguous or unclear.
@@ -65,4 +83,4 @@ Questions were drafted with AI help, then checked against the source PDF text (`
 
 ## Next
 
-Larger held-out test set, figure captioning, a tested Docker setup and a live demo.
+Ragas scores for context recall and faithfulness, a larger held-out test set, figure captioning, a script to download the PDFs, a tested Docker setup and a live demo.
