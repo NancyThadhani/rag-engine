@@ -1,11 +1,13 @@
 import argparse
 import logging
+
 from pathlib import Path
 
 from ragengine.config import Settings
 from ragengine.ingestion.chunker import PdfChunker
 from ragengine.retrieval.dense import DenseStore, Embedder
 
+logger = logging.getLogger(__name__)
 
 def main() -> None:
     logging.basicConfig(level=logging.WARNING)
@@ -30,7 +32,7 @@ def main() -> None:
                 vectors = embedder.embed_documents([c.text for c in chunks])
                 store.replace_document(pdf.name, chunks, vectors)
             except Exception:
-                logging.exception("Failed: %s", pdf.name)
+                logger.exception("Failed: %s", pdf.name)
                 failed.append(pdf.name)
                 continue
             tables = sum(c.has_table for c in chunks)

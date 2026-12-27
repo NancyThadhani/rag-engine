@@ -54,7 +54,7 @@ def main() -> None:
                     "gold_pages": chunk.pages,
                     "type": "table" if chunk.has_table else "text",
                 }
-            except Exception as error:
+            except Exception as error:   # noqa: BLE001 - skip and continue
                 print(f"Skipped one: {error}")
                 continue
             file.write(json.dumps(row, ensure_ascii=False) + "\n")

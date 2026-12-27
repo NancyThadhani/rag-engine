@@ -41,8 +41,8 @@ def evaluate_retrieval(pipeline, golden) -> tuple[dict, list[str]]:
     )
     results["hit_rate_gain_95ci"] = [low, high]
     lines = [
-        f"Questions: {len(golden)}. Latency: {REPEATS} runs per question, "
-        "retrieval only.", "",
+       (f"Questions: {len(golden)}. Latency: {REPEATS} runs per question, "
+         "retrieval only."), "",
         "| Mode | Hit rate@k | MRR | p50 ms | p95 ms |", "|---|---|---|---|---|",
     ]
     for mode in Mode:
@@ -51,8 +51,8 @@ def evaluate_retrieval(pipeline, golden) -> tuple[dict, list[str]]:
             f"| {mode.value} | {r['hit_rate']:.2f} | {r['mrr']:.2f} "
             f"| {r['p50_ms']:.0f} | {r['p95_ms']:.0f} |"
         )
-    lines += ["", "Hit rate gain, dense to hybrid, 95% CI: "
-              f"[{low:+.2f}, {high:+.2f}]"]
+       lines += ["", ("Hit rate gain, dense to hybrid, 95% CI: "
+                   f"[{low:+.2f}, {high:+.2f}]")]
     return results, lines
 
 
@@ -82,7 +82,7 @@ async def evaluate_ragas(pipeline, golden, settings) -> tuple[dict, list[str]]:
             if np.isnan(value):
                 raise ValueError("judge returned NaN")
             scores[name].append(value)
-        except Exception as error:
+            except Exception as error:  # noqa: BLE001 - count and continue
             errors += 1
             print(f"{name} failed: {error}")
         await asyncio.sleep(PAUSE_SECONDS)
@@ -99,7 +99,7 @@ async def evaluate_ragas(pipeline, golden, settings) -> tuple[dict, list[str]]:
             )
         try:
             answer = answerer.answer(question, hits)
-        except Exception as error:
+             except Exception as error:  # noqa: BLE001 - count and continue
             errors += 1
             print(f"answer failed: {error}")
             continue
