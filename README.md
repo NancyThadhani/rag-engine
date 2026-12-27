@@ -1,5 +1,7 @@
 # Table-aware hybrid RAG engine
 
+![CI](https://github.com/NancyThadhani/rag-engine/actions/workflows/ci.yml/badge.svg)
+
 Ask questions about PDFs and get answers with page-level citations. Every retrieval choice here was measured, including the ones that did not work.
 
 **Hybrid search hit rate@5 went from 71% to 96%** on a 24-question benchmark, at 45 ms p95 retrieval latency on a laptop CPU.
