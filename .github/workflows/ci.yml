@@ -6,6 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --all-groups
+      - run: uv sync --all-extras --all-groups
       - run: uvx ruff check .
       - run: uv run pytest
